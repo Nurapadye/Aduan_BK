@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bangkit Lagi</title>
+<style>
+*{box-sizing:border-box}
+section{scroll-margin-top:100px}
+body{margin:0;background:linear-gradient(180deg,#eef0ff,#fdf7f2 420px);background-color:#fdf7f2;color:#242142;font:17px/1.7 ui-rounded,"Nunito",system-ui,sans-serif;min-height:100vh}
+nav{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:4px;padding:10px 8px;background:#ffffffee;box-shadow:0 2px 16px #2421420f}
+nav a{color:#5a567a;text-decoration:none;padding:7px 12px;border-radius:99px;font-weight:700;font-size:.9rem;white-space:nowrap}
+nav a[aria-current]{background:#4f46b8;color:#fff}
+main{max-width:640px;margin:auto;padding:20px 16px}
+section:not([hidden]){animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none}}
+h1{font-size:2.1rem;line-height:1.2;margin:8px 0 12px}h2{font-size:1.15rem;margin:0 0 6px}a{color:#4f46b8}
+.hero{display:block;width:100%;border-radius:24px;margin-bottom:12px}
+.card,details{background:#fff;border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 6px 24px #4f46b814}
+.card ul,.card ol{padding-left:22px;margin:8px 0 0}li{margin:6px 0}li::marker{color:#4f46b8;font-weight:700}
+.note{background:#fff1dc;border-left:5px solid #f0a04b}
+details{padding:14px 18px}summary{cursor:pointer;font-weight:700}details[open] summary{color:#4f46b8}details p{margin:8px 0 0}
+.btn{display:block;text-align:center;background:#4f46b8;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:14px;margin-top:22px;box-shadow:0 8px 20px #4f46b840}
+.btn:hover{background:#3f379c}a:focus-visible,summary:focus-visible{outline:3px solid #f0a04b;outline-offset:2px}
+footer{text-align:center;font-size:.85rem;color:#77738f;padding:20px}
+nav{flex-wrap:wrap}
+textarea{display:block;width:100%;font:inherit;border:2px solid #dcdaf5;border-radius:14px;padding:12px;margin:10px 0;resize:vertical}
+button{font:inherit;font-weight:700;border:2px solid #4f46b8;background:#4f46b8;color:#fff;border-radius:99px;padding:8px 18px;margin:4px 8px 4px 0;cursor:pointer}
+button.ghost{background:#fff;color:#4f46b8}
+.card details{box-shadow:none;border:1px solid #e6e4fa;margin:8px 0}
+#bar{position:fixed;top:0;left:0;height:5px;width:0;background:#f0a04b;z-index:4;transition:width .2s}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;max-width:640px;margin:auto;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;box-shadow:0 -4px 24px #2421421f;background:#fff}
+nav a{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:14px;font-size:.68rem;line-height:1.5;transition:transform .2s,background .2s}
+nav a span{font-size:1.35rem}nav a:active{transform:scale(.9)}nav a[aria-current]{transform:translateY(-4px)}
+footer{padding-bottom:110px}
+.mood{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.mood button{display:flex;flex-direction:column;align-items:center;margin:0;padding:8px 0;border-radius:16px;background:#f3f2ff;color:#242142;border-color:transparent;font-size:.8rem;transition:transform .2s}
+.mood button span{font-size:1.8rem}.mood button:hover{transform:translateY(-3px)}.mood button[aria-pressed=true]{border-color:#4f46b8;background:#e4e2ff}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav aria-label="Menu utama"><a href="#beranda"><span aria-hidden="true">🏠</span>Beranda</a><a href="#kenali"><span aria-hidden="true">💡</span>Kenali</a><a href="#latihan"><span aria-hidden="true">✏️</span>Latihan</a><a href="#masalah"><span aria-hidden="true">🧩</span>Masalah</a><a href="#curhat"><span aria-hidden="true">💬</span>Curhat</a><a href="#bk"><span aria-hidden="true">🤝</span>Guru BK</a></nav>
+<main>
+<section id="beranda"><svg class="hero" viewBox="0 0 600 260" role="img" aria-label="Matahari terbit di balik bukit dengan jalan menanjak">
+<rect width="600" height="260" fill="#cfd3ff"/><circle cx="420" cy="140" r="62" fill="#ffc46b"/>
+<path d="M0 180Q150 80 320 175T600 140V260H0Z" fill="#8a82dc"/><path d="M0 230Q220 140 420 205T600 190V260H0Z" fill="#4f46b8"/>
+<path d="M90 260Q190 225 250 222T420 205" fill="none" stroke="#fff1dc" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/></svg><h1>Bangkit Lagi</h1>
+<p>Pernah dapat nilai jelek, kalah lomba, atau tidak lolos seleksi? Rasanya tidak enak, dan itu wajar. Di sini kamu belajar cara pelan-pelan bangkit lagi.</p>
+<div class="card"><h2>Bagaimana perasaanmu hari ini?</h2><div class="mood"><button type="button" aria-pressed="false" data-pesan="Sedih itu wajar. Coba tulis apa yang membuatmu sedih di Ruang Curhat." data-ke="curhat"><span>😢</span>Sedih</button><button type="button" aria-pressed="false" data-pesan="Tarik napas pelan dulu. Setelah agak tenang, lihat langkah yang bisa dicoba." data-ke="masalah"><span>😠</span>Kesal</button><button type="button" aria-pressed="false" data-pesan="Fokus ke satu hal kecil yang bisa kamu lakukan hari ini." data-ke="latihan"><span>😟</span>Cemas</button><button type="button" aria-pressed="false" data-pesan="Bagus. Kenali cara bangkit supaya siap saat ada tantangan." data-ke="kenali"><span>🙂</span>Baik</button></div><div id="jawab" role="status" hidden><p></p><a href="#">Lanjut →</a></div></div><div class="card"><h2>Setelah membuka web ini, kamu diharapkan</h2><ul><li>tahu apa itu resiliensi</li><li>mengenali reaksimu saat gagal</li><li>punya satu langkah kecil untuk dicoba</li></ul></div>
+<div class="card note"><h2>Kerahasiaan</h2><p>Web ini tidak meminta nama atau data pribadimu. Kalau kamu bercerita kepada guru BK, ceritamu dijaga kerahasiaannya, kecuali ada bahaya bagi keselamatanmu atau orang lain. Ingin ngobrol? <a href="#bk">Temui guru BK</a>.</p></div>
+<a class="btn" href="#kenali">Mulai</a></section>
+<section id="kenali"><h1>Kenali Resiliensi</h1>
+<div class="card"><h2>Apa itu resiliensi?</h2><p>Kemampuan untuk menyesuaikan diri dan bangkit setelah mengalami kesulitan. Resiliensi bukan berarti tidak boleh sedih, dan bisa dilatih.</p></div>
+<div class="card"><h2>Reaksi saat gagal</h2><p>Kecewa, malu, marah, ingin menyerah, atau membandingkan diri dengan orang lain.</p></div>
+<div class="card"><h2>Cerita Dita (contoh rekaan)</h2><p>Dita tidak lolos seleksi OSIS. Ia sempat malu dan malas sekolah. Setelah bercerita ke kakaknya, ia bertanya kepada panitia apa yang bisa diperbaiki, lalu bergabung di kegiatan kelas sambil berlatih bicara di depan umum.</p></div>
+<h2>Lima cara bangkit</h2><p>Ketuk untuk membuka.</p>
+<details><summary>1. Akui perasaanmu</summary><p>Boleh bilang, "Aku kecewa." Perasaan itu tidak perlu disangkal.</p></details>
+<details><summary>2. Pisahkan kejadian dari dirimu</summary><p>"Aku gagal di tes ini", bukan "aku orang gagal".</p></details>
+<details><summary>3. Cari yang bisa diubah</summary><p>Misalnya cara belajar atau jadwal latihan.</p></details>
+<details><summary>4. Buat satu langkah kecil</summary><p>Contoh: belajar 15 menit hari ini.</p></details>
+<details><summary>5. Minta dukungan</summary><p>Bicara dengan orang yang kamu percaya.</p></details>
+<a class="btn" href="#latihan">Lanjut ke latihan</a></section>
+<section id="latihan"><h1>Latihan Bangkit</h1>
+<p>Jawab di buku catatanmu sendiri. Tidak perlu dikirim ke siapa pun.</p>
+<div class="card"><ol><li>Kegagalan apa yang pernah kamu alami?</li><li>Apa yang kamu rasakan saat itu?</li><li>Bagian mana yang bisa kamu kendalikan?</li><li>Siapa yang bisa kamu ajak bicara?</li><li>Satu langkah kecil apa yang akan kamu lakukan minggu ini?</li></ol></div>
+<a class="btn" href="#bk">Hubungi guru BK</a></section>
+<section id="masalah"><h1>Masalahku</h1><p>Pilih yang paling mirip dengan keadaanmu. Ketuk untuk melihat langkah yang bisa dicoba.</p><div class="card"><h2>📚 Akademik</h2><details><summary>Nilaiku turun</summary><p>Lihat bagian mana yang belum paham, lalu tanyakan satu hal itu ke guru atau teman. Mulai belajar 15 menit dulu.</p></details><details><summary>Tugasku menumpuk</summary><p>Tulis semua tugas, urutkan dari tenggat terdekat, kerjakan satu per satu. Kalau tidak terkejar, bicarakan dengan gurunya.</p></details></div><div class="card"><h2>🤝 Pertemanan</h2><details><summary>Aku merasa dijauhi</summary><p>Kalau merasa aman, tanyakan baik-baik ke satu teman. Cari juga ruang lain, misalnya ekskul.</p></details><details><summary>Aku diejek atau dirundung</summary><p>Ini bukan salahmu dan tidak perlu kamu hadapi sendirian. Simpan bukti, lalu segera beri tahu guru BK atau orang dewasa yang kamu percaya.</p></details></div><div class="card"><h2>🏠 Keluarga</h2><details><summary>Orang tuaku sering bertengkar</summary><p>Itu bukan tanggung jawabmu untuk menyelesaikannya. Cari tempat yang tenang dan ceritakan ke orang dewasa yang kamu percaya.</p></details><details><summary>Aku merasa dituntut terlalu tinggi</summary><p>Pilih waktu yang tenang, lalu sampaikan: "Aku sedang berusaha, tapi aku kewalahan. Boleh kita bicara?"</p></details><details><summary>Ada yang menyakitiku di rumah</summary><p>Keselamatanmu yang utama. Segera beri tahu guru BK atau orang dewasa yang aman. Dalam keadaan darurat, hubungi 112.</p></details></div><a class="btn" href="#curhat">Aku mau curhat</a></section>
+<section id="curhat"><h1>Ruang Curhat</h1>
+<div class="card note"><p><b>Tulisanmu baru terkirim kalau kamu menekan Kirim di WhatsApp.</b> Guru BK akan melihat nomor WhatsApp-mu, jadi ini tidak anonim. Web ini tidak menyimpan tulisanmu. Balasan mungkin tidak langsung.</p><p>Kalau kamu terpikir menyakiti diri atau merasa tidak aman, jangan menunggu. Beri tahu orang dewasa di dekatmu atau hubungi 119.</p></div>
+<div class="card"><label for="isi"><b>Apa yang sedang kamu rasakan?</b></label>
+<textarea id="isi" rows="6" placeholder="Aku lagi merasa..." autocomplete="off"></textarea>
+<button type="button" id="kirim">Kirim ke guru BK</button><button type="button" id="salin" class="ghost">Salin tulisanku</button><button type="button" id="hapus" class="ghost">Hapus</button><p id="status" role="status"></p></div>
+<a class="btn" href="#bk">Hubungi guru BK</a></section>
+<section id="bk"><h1>Hubungi Guru BK</h1>
+<div class="card"><h2>Kapan perlu bicara?</h2><p>Kalau sedih atau kecewa terasa berlarut, mulai mengganggu tidur, makan, atau belajar, atau kamu merasa sendirian. Kamu juga boleh datang tanpa menunggu masalahnya berat.</p></div>
+<div class="card"><h2>Caranya</h2><p>Datang langsung ke ruang BK pada jam layanan, atau minta waktu untuk bertemu. Ceritamu dijaga kerahasiaannya, kecuali ada bahaya bagi keselamatanmu atau orang lain.</p></div>
+<div class="card note"><p><b>Kalau kamu sampai terpikir menyakiti diri atau merasa tidak aman, jangan sendirian.</b> Segera beri tahu orang dewasa yang kamu percaya atau hubungi layanan darurat 119.</p></div><a class="btn" id="wa" hidden target="_blank" rel="noopener">Chat guru BK lewat WhatsApp</a></section>
+</main>
+<footer>Bangkit Lagi · Media BK untuk siswa SMA</footer>
+<script>
+const NOMOR_BK='6289526391917'; // isi nomor WhatsApp resmi BK, contoh: '628123456789'
+if(NOMOR_BK){const w=document.getElementById('wa');w.href='https://wa.me/'+NOMOR_BK;w.hidden=false}
+const isi=document.getElementById('isi'),st=document.getElementById('status');
+document.getElementById('kirim').onclick=()=>{const t=isi.value.trim();if(!t){st.textContent='Tulis dulu, ya.';return}
+st.textContent='WhatsApp dibuka. Tekan Kirim di sana supaya sampai ke guru BK.';
+window.open('https://wa.me/'+NOMOR_BK+'?text='+encodeURIComponent('Halo Bapak/Ibu Guru BK, saya ingin curhat: '+t),'_blank','noopener')};
+document.getElementById('salin').onclick=()=>{if(!isi.value.trim()){st.textContent='Belum ada tulisan.';return}
+navigator.clipboard.writeText(isi.value).then(()=>st.textContent='Tersalin.',()=>st.textContent='Gagal menyalin. Blok tulisanmu lalu salin manual.')};
+document.getElementById('hapus').onclick=()=>{isi.value='';st.textContent='Tulisan dihapus.'};
+const s=[...document.querySelectorAll('section')];
+function show(){const id=s.some(x=>'#'+x.id===location.hash)?location.hash.slice(1):'beranda';
+s.forEach(x=>x.hidden=x.id!==id);
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+
+const jawab=document.getElementById('jawab');
+document.querySelectorAll('.mood button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.mood button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+jawab.querySelector('p').textContent=b.dataset.pesan;jawab.querySelector('a').href='#'+b.dataset.ke;jawab.hidden=false});
+function geser(){const m=document.documentElement.scrollHeight-innerHeight;document.getElementById('bar').style.width=(m>0?scrollY/m*100:0)+'%'}
+addEventListener('scroll',geser);addEventListener('hashchange',geser);
+</script>
+</body>
+</html>
